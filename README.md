@@ -128,6 +128,7 @@ CHROME_BIN="/usr/bin/google-chrome"
 
 <!-- commands -->
 * [`sf browserforce apply`](#sf-browserforce-apply)
+* [`sf browserforce passkey ensure`](#sf-browserforce-passkey-ensure)
 * [`sf browserforce playwright`](#sf-browserforce-playwright)
 
 ## `sf browserforce apply`
@@ -197,6 +198,49 @@ FLAG DESCRIPTIONS
 ```
 
 _See code: [src/commands/browserforce/apply.ts](https://github.com/amtrack/sfdx-browserforce-plugin/blob/v0.0.0-development/src/commands/browserforce/apply.ts)_
+
+## `sf browserforce passkey ensure`
+
+ensure a Salesforce passkey is registered for an ephemeral UI automation user using a virtual authenticator
+
+```
+USAGE
+  $ sf browserforce passkey ensure -o <value> [--json] [--flags-dir <value>] [--headless] [--slow-mo <value>] [--timeout <value>]
+    [--browser-executable-path <value>] [--browser-channel <value>]
+
+FLAGS
+  -o, --target-org=<value>  (required) Username or alias of the target org. Not required if the `target-org`
+                            configuration variable is already set.
+
+BROWSER CONFIGURATION FLAGS
+  --browser-channel=<value>          [env: BROWSERFORCE_BROWSER_CHANNEL] the browser channel (for example, chromium or
+                                     chrome)
+  --browser-executable-path=<value>  [env: BROWSERFORCE_BROWSER_EXECUTABLE_PATH] the path to a browser executable
+  --[no-]headless                    [env: BROWSERFORCE_HEADLESS] run in headless mode (default: true)
+  --slow-mo=<value>                  [env: BROWSERFORCE_SLOWMO] slow motion in milliseconds (default: 0)
+  --timeout=<value>                  [default: 90000, env: BROWSERFORCE_NAVIGATION_TIMEOUT_MS] the default navigation
+                                     timeout in milliseconds
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  ensure a Salesforce passkey is registered for an ephemeral UI automation user using a virtual authenticator
+
+  Opens an authenticated Salesforce frontdoor session in Chromium. If Salesforce requires
+  passkey enrollment, the command creates a user-verified virtual passkey and waits for Setup to load.
+
+  The virtual authenticator and its private key are discarded when the command exits. Use this only with
+  disposable automation users in validation sandboxes.
+
+EXAMPLES
+  $ sf browserforce passkey ensure --target-org validation-org
+
+  $ sf browserforce passkey ensure --target-org validation-org --json
+```
+
+_See code: [src/commands/browserforce/passkey/ensure.ts](https://github.com/amtrack/sfdx-browserforce-plugin/blob/v0.0.0-development/src/commands/browserforce/passkey/ensure.ts)_
 
 ## `sf browserforce playwright`
 
