@@ -124,6 +124,22 @@ BROWSERFORCE_BROWSER_EXECUTABLE_PATH="/usr/bin/google-chrome"
 CHROME_BIN="/usr/bin/google-chrome"
 ```
 
+### Ephemeral validation jobs with mandatory passkey enrollment
+
+Run the passkey preflight after the validation job authenticates its target org and before any UI automation:
+
+```shell
+sf browserforce passkey ensure --target-org validation-org
+
+# Existing UI automation can run unchanged after the preflight.
+sf browserforce apply --target-org validation-org --definitionfile browserforce.json
+```
+
+The preflight does nothing when Salesforce already allows the frontdoor session through. When Salesforce redirects to
+mandatory passkey enrollment, it creates a fresh virtual passkey in headless Chromium and waits for Setup to load. The
+private key is discarded when the command exits, so use this only with disposable automation users in validation
+sandboxes.
+
 ## Usage
 
 <!-- commands -->
